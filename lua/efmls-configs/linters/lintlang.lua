@@ -36,7 +36,8 @@ local sarif_to_errorformat = [[
   end
 ]]
 
--- A fixed virtual filename selects the skill parser without interpolating the buffer path in the shell.
+-- Keep the virtual filename fixed because EFM interpolates paths into shell commands.
+-- Register only SKILL.md buffers and set the EFM working directory to the file's parent.
 local command = string.format(
   '%s scan --format sarif --stdin-filename SKILL.md - 2>/dev/null | %s -Rrs %s',
   executable,
