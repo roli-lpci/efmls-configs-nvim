@@ -36,10 +36,10 @@ local sarif_to_errorformat = [[
   end
 ]]
 
--- Keep the virtual filename fixed because EFM interpolates paths into shell commands.
--- Register only SKILL.md buffers and set the EFM working directory to the file's parent.
+-- Register only SKILL.md buffers and run EFM in the file's parent directory.
+-- Quoted $PWD expansion passes the path as argument data and avoids EFM shell interpolation.
 local command = string.format(
-  '%s scan --format sarif --stdin-filename SKILL.md - 2>/dev/null | %s -Rrs %s',
+  '%s scan --format sarif --stdin-filename "$PWD/SKILL.md" - 2>/dev/null | %s -Rrs %s',
   executable,
   jq,
   quote_sh(sarif_to_errorformat)
